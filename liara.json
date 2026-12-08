@@ -1,5 +1,5 @@
 {
   "platform": "docker",
   "app": "digikala-comment-ai",
-  "port": 80
+  "port": 5555
 }

@@ -8,6 +8,3 @@ deploymentTarget = "autoscale"
 [[ports]]
 localPort = 5555
 externalPort = 80
-
-[env]
-PORT = "5555"
