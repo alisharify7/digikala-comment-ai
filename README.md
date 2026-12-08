@@ -20,14 +20,14 @@ npm test
 
 ```sh
 docker build -t pricelens-ai .
-docker run --rm -p 80:80 -v "$PWD/.env:/app/.env:ro" pricelens-ai
+docker run --rm -p 80:80 -e api_key -e api_endpoint -e api_model pricelens-ai
 ```
 
-Open [localhost](http://localhost). The image never contains `.env`: the `-v` option mounts it read-only when the container starts. Leave it out to run without AI. On a host, you can instead pass `api_key`, `api_endpoint` and `api_model` with `-e`.
+Open [localhost](http://localhost). Export `api_key`, `api_endpoint` and `api_model` in your shell first. `-e name` with no value copies each one from your shell into the container, so the key never appears in the command or in the image. Leave the `-e` options out to run without AI.
 
 ## Enable AI (ArvanCloud, OpenAI-compatible)
 
-Copy `.env.example` to `.env` in the project root. Set `api_key` (an ArvanCloud key in `apikey <key>` form, or a plain key sent as `Bearer`), `api_endpoint` (the OpenAI-compatible base URL, ending before `/chat/completions`), and `api_model`. `.env` is excluded from Git. Product lookup, reviews, and history work without the key.
+Export `api_key`, `api_endpoint` and `api_model` in your shell, or copy `.env.example` to `.env` in the project root. Exported values take priority over `.env`. Set `api_key` (an ArvanCloud key in `apikey <key>` form, or a plain key sent as `Bearer`), `api_endpoint` (the OpenAI-compatible base URL, ending before `/chat/completions`), and `api_model`. `.env` is excluded from Git. Product lookup, reviews, and history work without the key.
 
 The AI receives the product title, current price, your question, and up to 100 of the most helpful review texts (the first 5 review pages). Each response is based on that sample. The AI route uses the deployment owner's API quota.
 
