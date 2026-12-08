@@ -4,3 +4,4 @@ node_modules/
 .env
 .payment_keys
 .perms-tightened
+!Dockerfile
