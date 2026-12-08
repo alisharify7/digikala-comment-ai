@@ -10,7 +10,7 @@ Requires Node.js 22 or newer.
 npm start
 ```
 
-Open [localhost:5555](http://localhost:5555). Set `PORT` to use another port.
+Open [localhost](http://localhost). The app listens on port 80 by default. Set `PORT` to use another port, for example `PORT=5555 npm start`. On Linux, a non-root user cannot open port 80.
 
 ```sh
 npm test
@@ -20,10 +20,10 @@ npm test
 
 ```sh
 docker build -t pricelens-ai .
-docker run --rm -p 5555:5555 -v "$PWD/.env:/app/.env:ro" pricelens-ai
+docker run --rm -p 80:80 -v "$PWD/.env:/app/.env:ro" pricelens-ai
 ```
 
-Open [localhost:5555](http://localhost:5555). The image never contains `.env`: the `-v` option mounts it read-only when the container starts. Leave it out to run without AI. On a host, you can instead pass `api_key`, `api_endpoint` and `api_model` with `-e`.
+Open [localhost](http://localhost). The image never contains `.env`: the `-v` option mounts it read-only when the container starts. Leave it out to run without AI. On a host, you can instead pass `api_key`, `api_endpoint` and `api_model` with `-e`.
 
 ## Enable AI (ArvanCloud, OpenAI-compatible)
 
@@ -33,7 +33,7 @@ The AI receives the product title, current price, your question, and up to 100 o
 
 ## Deploy on Replit
 
-Import the project and run it using the included `.replit` configuration. It starts the Node server on port 5555 by default and maps that port to the public deployment. Set `api_key`, `api_endpoint`, and `api_model` as Replit secrets to enable AI there.
+Import the project and run it using the included `.replit` configuration. It sets `PORT=5555` for the Node server and maps that port to the public deployment. Set `api_key`, `api_endpoint`, and `api_model` as Replit secrets to enable AI there.
 
 ## Digikala data
 
