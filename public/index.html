@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101829">
+  <title>پرایس‌لنز · PriceLens AI</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell header">
+      <a class="brand" href="/" aria-label="صفحهٔ اصلی پرایس‌لنز">
+        <span class="brand-icon" data-icon="chart"></span>
+        <span lang="en" dir="ltr">PriceLens <b>AI</b></span>
+      </a>
+      <nav aria-label="ناوبری داشبورد">
+        <a href="#lookup">داشبورد</a>
+        <a href="#history-panel">تاریخچهٔ قیمت</a>
+        <a href="#reviews-panel">دیدگاه‌ها</a>
+      </nav>
+      <span class="source"><span></span> داده‌های دیجی‌کالا</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" id="lookup" aria-labelledby="main-title">
+      <div class="hero-content">
+        <span class="eyebrow"><span data-icon="spark"></span> دستیار خرید پرایس‌لنز</span>
+        <h1 id="main-title">با دید باز <em>خرید کن.</em></h1>
+        <p>قیمت‌ها را بررسی کن، نظر خریداران را بخوان و با اطلاعات بیشتر تصمیم بگیر.</p>
+        <form id="lookup-form">
+          <label for="product-url">لینک محصول دیجی‌کالا</label>
+          <div class="search">
+            <span class="search-icon" data-icon="link"></span>
+            <input id="product-url" name="url" type="text" inputmode="url" autocomplete="off" dir="ltr" required maxlength="2000" placeholder="https://www.digikala.com/product/dkp-…/">
+            <button type="submit"><span data-icon="search"></span> بررسی محصول</button>
+          </div>
+          <p class="form-status" id="lookup-status" role="status"></p>
+        </form>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="art-panel">
+          <div class="art-top"><i></i><i></i><i></i></div>
+          <svg viewBox="0 0 270 124" fill="none">
+            <path d="M0 25H270M0 62H270M0 99H270M45 0V124M90 0V124M135 0V124M180 0V124M225 0V124" stroke="#293b50"/>
+            <path d="M0 94 32 83 63 88 100 59 133 65 167 41 194 49 224 26 270 13V124H0Z" fill="url(#hero-fill)"/>
+            <path d="M0 94 32 83 63 88 100 59 133 65 167 41 194 49 224 26 270 13" stroke="#67e8b3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="224" cy="26" r="6" fill="#192739" stroke="#67e8b3" stroke-width="2.5"/>
+            <defs><linearGradient id="hero-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#67e8b3" stop-opacity=".26"/><stop offset="1" stop-color="#67e8b3" stop-opacity="0"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="art-float float-chart" data-icon="trend"></div>
+        <div class="art-float float-review" data-icon="message"></div>
+      </div>
+    </section>
+
+    <section class="workspace" aria-labelledby="workspace-title">
+      <div class="section-title"><h2 id="workspace-title">داشبورد محصول</h2><span id="workspace-status">در انتظار لینک محصول</span></div>
+      <div id="empty" class="empty">
+        <span class="empty-icon" data-icon="bag"></span>
+        <h3>هنوز محصولی اضافه نشده</h3>
+        <p>لینک یک محصول دیجی‌کالا را وارد کن تا اطلاعاتش اینجا نمایش داده شود.</p>
+      </div>
+      <div id="product" hidden></div>
+
+      <div class="workspace-grid">
+        <section id="history-panel" class="panel">
+          <div class="panel-heading"><span class="tile mint" data-icon="trend"></span><div><h3>تاریخچهٔ قیمت</h3><p>روند تغییرات قیمت کالا</p></div></div>
+          <div id="history-content" class="panel-body" hidden></div>
+        </section>
+        <section id="reviews-panel" class="panel">
+          <div class="panel-heading"><span class="tile blue" data-icon="message"></span><div><h3>دیدگاه خریداران</h3><p>نظرهای اصلی و مقایسهٔ دیدگاه‌ها</p></div></div>
+          <div id="reviews-content" class="panel-body" hidden></div>
+        </section>
+        <section id="ai-panel" class="panel">
+          <div class="panel-heading"><span class="tile purple" data-icon="spark"></span><div><h3>دستیار خرید</h3><p>جمع‌بندی دیدگاه‌ها و پرسش از هوش مصنوعی</p></div></div>
+          <div id="ai-content" class="panel-body" hidden></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="shell"><span lang="en" dir="ltr">PriceLens AI</span><span>منبع اطلاعات محصول، قیمت و دیدگاه‌ها دیجی‌کالاست.</span></footer>
+</body>
+</html>

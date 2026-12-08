@@ -1,0 +1,15 @@
+# Keep secrets and local files out of the build context.
+.env
+.env.*
+!.env.example
+.payment_keys
+.perms-tightened
+.git
+.gitignore
+.replit
+node_modules
+test
+Dockerfile
+.dockerignore
+*.md
+.DS_Store

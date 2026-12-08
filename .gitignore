@@ -1,0 +1,6 @@
+settings.json
+node_modules/
+.DS_Store
+.env
+.payment_keys
+.perms-tightened
